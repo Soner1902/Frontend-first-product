@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Merhaba apo-soni giriş ekranı:</h2>
+    <input type="text" id="kullanıcıadi" placeholder="kullanıcı adınız:">
+    <input type="text" id="parola" placeholder="parola">
+    <button onclick="girisYap()">Giris</button>
+    <p id="sonuc"></p>
+    <script>
+        async function  girisYap() {
+            const kAdi = document.getElementById("kullanıcıadi").value;
+            const parola = document.getElementById("parola").value;
+
+            const veri={
+                kullaniciadi: kAdi,
+                parola: parola
+        };
+        try {
+
+            const response = await fetch("https://app-ap.vercel.app/giris-yap", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json"
+                },
+                body: JSON.stringify(veri)
+            });
+            const sonuc = await response.json();
+
+            if (sonuc.durum === "basarili") {
+                alert(sonuc.mesaj);
+                window.location.href = "anasayfa.html";
+            } else {
+                alert("hata " + sonuc.mesaj);
+            }
+            
+        }   catch (error) {
+                console.error("sunucuya ulaşılamıyor", error);
+                alert("hata1231232");
+            }
+    }
+</script>
+
+</body>
+</html>

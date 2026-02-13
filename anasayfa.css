@@ -1,0 +1,40 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+body {
+    background: #9bbaeb;
+}
+
+.navbar {
+    padding: 16px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #020617;
+    color: #e5e7eb;
+}
+
+.navbar a {
+    margin-left: 10px;
+    color: #e5e7eb;
+}
+
+.tr {
+    text-align: center;
+    padding: 100px 20px;
+}
+
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 6px;
+    background: #1e293b;
+}
+
+.btn.primary {
+    background: #3b82f6;
+    color: #e5e7eb;
+}
